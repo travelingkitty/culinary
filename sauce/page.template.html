@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Periodic Table of Sauce</title>
+<style>
+:root{--ink:#1d1712;--paper:#f3ead9;--line:#cdbfa6;--mute:#6d604f;--hot:#b8380f;--gold:#e2a23b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 "Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
+header{padding:clamp(28px,6vw,72px) clamp(16px,4vw,56px) 24px;max-width:1500px;margin:auto}
+h1{font-weight:400;font-size:clamp(44px,9.4vw,150px);line-height:.9;letter-spacing:-.035em;margin:0 0 .28em}
+header p{max-width:38em;margin:0 0 .8em;font-size:clamp(17px,1.5vw,21px)}
+.nums{display:flex;flex-wrap:wrap;gap:8px 34px;margin-top:22px}.nums b{font-weight:400;font-size:34px;line-height:1;display:block}.nums span{color:var(--mute);font-size:15px}
+main{max-width:1500px;margin:auto;padding:0 clamp(16px,4vw,56px) 60px}
+.scroll{overflow-x:auto;padding:4px 0 12px;margin:0 calc(-1*clamp(16px,4vw,56px));padding-left:clamp(16px,4vw,56px);padding-right:clamp(16px,4vw,56px)}
+table{border-collapse:separate;border-spacing:4px;min-width:1180px;width:100%;table-layout:fixed}
+th{font-weight:400;font-size:14px;line-height:1.15;text-align:left;vertical-align:bottom;color:var(--mute);padding:2px}
+th.row{width:104px;vertical-align:middle;color:var(--ink);font-size:16px;position:sticky;left:0;background:var(--paper);z-index:2}
+td{padding:0;height:66px}
+td button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;width:100%;height:66px;padding:6px 5px;border-radius:3px;font-size:10.5px;letter-spacing:-.04em;line-height:1.05;overflow:hidden}
+td button b{font-weight:400;font-size:23px;line-height:1}
+.known{background:var(--ink);color:var(--paper)}.pred{background:var(--gold);color:var(--ink)}.soup{background:var(--hot);color:#fff}
+.odd{background:#f3ead9;color:var(--ink);box-shadow:inset 0 0 0 2px var(--hot)}.no{background:transparent;color:var(--mute);box-shadow:inset 0 0 0 1px var(--line)}.no b{opacity:.6}
+button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}td button[aria-pressed=true]{box-shadow:0 0 0 3px var(--paper),0 0 0 6px var(--hot)}
+.key{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:15px;margin:10px 0 34px}.key i{display:inline-block;width:15px;height:15px;border-radius:3px;margin-right:8px;vertical-align:-2px}
+#card{border-top:2px solid var(--ink);padding-top:20px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px 56px;scroll-margin-top:12px}
+#card h2{font-weight:400;font-size:clamp(34px,4.6vw,68px);line-height:.98;letter-spacing:-.025em;margin:0 0 .25em}#card h3{font-weight:400;font-size:21px;margin:0 0 6px}
+.meta{color:var(--mute);margin:0 0 14px}ul,ol{margin:0 0 22px;padding-left:1.2em}li{margin:.25em 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.chips button,.go{font:inherit;font-size:16px;min-height:44px;padding:6px 15px;border:1px solid var(--ink);background:none;color:var(--ink);border-radius:3px;cursor:pointer}
+.chips button[aria-pressed=true],.go{background:var(--ink);color:var(--paper)}.go{margin-top:16px;font-size:18px;padding:8px 20px}
+footer{max-width:1500px;margin:auto;padding:0 clamp(16px,4vw,56px) 50px;color:var(--mute);font-size:15px}footer p{max-width:46em}
+@media(max-width:760px){#card{grid-template-columns:1fr}th.row{width:84px;font-size:14px}table{min-width:1130px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+<h1>The Periodic Table of Sauce</h1>
+<p>A sauce is a liquid that has been persuaded to stay. Cross fifteen liquids with nine kinds of persuasion and every sauce has a square. Some you know. Some are forbidden by our rules, and three of those exist anyway. The rest are predictions.</p>
+<div class="nums" id="nums"></div>
+<button class="go" id="go">Assign me a sauce to verify</button>
+</header>
+<main>
+<div class="scroll" tabindex="0" role="region" aria-label="Table of sauces, scrolls sideways"><table id="t"></table></div>
+<div class="key"><span><i class="known"></i>Known</span><span><i class="pred"></i>Predicted, untasted</span><span><i class="soup"></i>Coffee Soup</span><span><i class="no"></i>Forbidden, with a reason</span><span><i class="odd"></i>Forbidden, exists anyway</span></div>
+<section id="card" aria-live="polite"></section>
+</main>
+<footer><p>"Predicted" means we do not know a standard name for it, not that nobody has made it. The table is complete for the liquids, structures and rules we chose, and we chose them. Quantities follow standard cooking ratios and passed an automatic check. None of these recipes has been tasted.</p></footer>
+<script>
+const D=/*DATA*/null,$=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e},q=s=>document.querySelector(s);
+const F={};D.fams.forEach(f=>F[f.m+'|'+f.b]=f);const B=Object.keys(D.bases),M=Object.keys(D.mechs);
+const known=D.fams.filter(f=>f.known).length;
+[[D.n,'manuscripts'],[D.fams.length,'families'],[known,'known sauces'],[D.fams.length-known,'predicted'],[Object.keys(D.forbidden).length-Object.keys(D.odd).length,'forbidden'],[Object.keys(D.odd).length,'exist anyway'],[0,'tastings']].forEach(([n,l])=>q('#nums').append($('div',{},$('b',{textContent:n}),$('span',{textContent:l}))));
+const hr=$('tr',{},$('th',{className:'row'}));B.forEach(b=>hr.append($('th',{textContent:D.bases[b],scope:'col'})));q('#t').append($('thead',{},hr));
+const tb=$('tbody');q('#t').append(tb);
+M.forEach(m=>{const r=$('tr',{},$('th',{className:'row',textContent:D.mechs[m][0],scope:'row'}));B.forEach(b=>{const k=m+'|'+b,f=F[k],c=D.odd[k]?'odd':!f?'no':k==='puree|Cf'?'soup':f.known?'known':'pred';
+ const x=$('button',{className:c},$('b',{textContent:b}),$('span',{textContent:D.odd[k]?D.odd[k][0]:!f?'':f.known?f.name.split(/,| \(/)[0]:f.id}));x.dataset.k=k;x.setAttribute('aria-label',(f?f.name:D.bases[b]+' '+D.mechs[m][0]+(D.odd[k]?', forbidden but exists: '+D.odd[k][0]:', forbidden')));x.setAttribute('aria-pressed','false');x.onclick=()=>show(k,null,1);r.append($('td',{},x))});tb.append(r)});
+function list(tag,a){return $(tag,{},...a.map(s=>$('li',{textContent:s.replace(/\[([^\]]+)\]\([^)]+\)/g,'$1')})))}
+function show(k,acc,scroll){const[m,b]=k.split('|'),f=F[k],c=q('#card');document.querySelectorAll('td button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===k));c.replaceChildren();
+ if(!f){c.append($('div',{},$('h2',{textContent:D.odd[k]?D.odd[k][0]:'Forbidden'}),$('p',{className:'meta',textContent:D.bases[b]+' × '+D.mechs[m][0].toLowerCase()})),$('div',{},$('h3',{textContent:'Why our rules forbid it'}),$('p',{textContent:D.forbidden[k][0].toUpperCase()+D.forbidden[k].slice(1)+'.'}),...(D.odd[k]?[$('h3',{textContent:'Why it exists anyway'}),$('p',{textContent:D.odd[k][1]+' The theory is wrong here, and dessert is better for it.'})]:[$('p',{textContent:'If you make it work, the rule is wrong and we would like to hear about it.'})])))}
+ else{acc=acc||f.ms[0].accent;const s=f.ms.find(x=>x.accent===acc),A=D.accents[acc],al=[...new Set([...f.al,...(A[1]?[A[1]]:[])])].sort();
+ const chips=$('div',{className:'chips',role:'group',ariaLabel:'Accent'});f.ms.forEach(x=>{const h=$('button',{textContent:x.accent});h.setAttribute('aria-pressed',x.accent===acc);h.onclick=()=>{show(k,x.accent);[...document.querySelectorAll('.chips button')].find(e=>e.textContent===x.accent).focus()};chips.append(h)});
+ c.append($('div',{},$('h2',{textContent:f.name}),$('p',{className:'meta',textContent:`${s.id}, with ${acc}. ${f.known?'Known sauce':'Predicted'}, 0 tastings.`}),$('p',{textContent:D.mechs[m][1]}),$('h3',{textContent:'Accent'}),chips),
+ $('div',{},$('h3',{textContent:`Ingredients, for about ${f.ml} ml`}),list('ul',[...f.ing,A[0],'Salt']),$('h3',{textContent:'Method'}),list('ol',[...f.steps,'Finish with the '+acc+(acc==='miso'?', off the heat, and taste before adding salt.':', then season with salt.')+(m==='holl'||m==='blanc'?' Serve straight away.':'')]),$('p',{textContent:'Try it on '+f.use+'.'}),$('p',{className:'meta',textContent:'Allergens: '+(al.join(', ')||'none of the common ones; check your labels')+'.'+(['Rw','Ww','Be','Ci'].includes(b)?' Contains alcohol; cooking removes only part of it.':'')})))}
+ if(scroll)c.scrollIntoView({block:'start'})}
+q('#go').onclick=()=>{const p=D.fams.filter(f=>!f.known),f=p[Math.floor(Math.random()*p.length)];show(f.m+'|'+f.b,f.ms[Math.floor(Math.random()*f.ms.length)].accent,1)};
+show('holl|Cf','black pepper');
+</script>
+</body>
+</html>

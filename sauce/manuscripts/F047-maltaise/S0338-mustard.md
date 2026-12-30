@@ -1,0 +1,20 @@
+# S0338: Maltaise with mustard
+
+**Family:** F047, orange juice x warm emulsion · **Status:** Known sauce, accented · **Tastings:** 0 · **Makes:** about 250 ml
+
+## Ingredients
+
+- 30 ml orange juice
+- 3 egg yolks
+- 180 g butter, melted and warm
+- 2 tsp Dijon mustard
+- Salt
+
+## Method
+
+1. Whisk the yolks with the orange juice in a bowl over barely simmering water until thick and pale, at about 70 C (160 F).
+2. Take the bowl off the heat and whisk in the butter in a thin stream.
+3. Stir in the mustard and season with salt to taste. Serve straight away.
+
+**Try it on:** eggs, asparagus or steak.
+**Allergens:** egg, milk, mustard.

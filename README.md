@@ -12,7 +12,13 @@ Coffee is a hot-water extraction of a roasted seed. Stock is a hot-water extract
 
 We believe this is a breakthrough. We have not tasted it.
 
-## Contents of this release
+## New: all of sauce
+
+A sauce is a liquid that has been persuaded to stay. We crossed fifteen liquids with nine kinds of persuasion and filled in the table: **711 manuscripts, 102 families, 0 tastings.** Coffee Soup turned out to be one of the squares.
+
+[Read the announcement](sauce/ANNOUNCEMENT.md) · [Browse all 711](sauce/INDEX.md) · [Open the interactive table](https://travelingkitty.github.io/culinary/sauce/)
+
+## The first release: one soup
 
 | ID | Result | Status | Tastings |
 |---|---|---|---|

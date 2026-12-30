@@ -1,0 +1,22 @@
+# S0409: Dry cider beurre blanc with tarragon
+
+**Family:** F057, dry cider x butter emulsion · **Status:** Predicted · **Tastings:** 0 · **Makes:** about 190 ml
+
+## Ingredients
+
+- 150 ml dry cider
+- 1 shallot, finely chopped
+- 170 g cold butter, cubed
+- 1 tbsp chopped fresh tarragon
+- Salt
+
+## Method
+
+1. Simmer the dry cider and shallot until about 30 ml is left.
+2. Turn the heat to its lowest and whisk in the butter a cube at a time. It should look creamy, never oily. Do not let it boil.
+3. Strain out the shallot.
+4. Stir in the tarragon and season with salt to taste. Serve straight away.
+
+**Try it on:** fish, scallops or leeks.
+**Allergens:** milk, sulfites.
+**Alcohol:** cooking removes only part of it.
